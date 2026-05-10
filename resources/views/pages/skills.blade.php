@@ -4,46 +4,101 @@
 
 @section('content')
 
-<section class="pt-32 pb-20">
+<section class="pt-20 pb-20">
 
     <div class="max-w-6xl mx-auto px-6">
 
-        <h1 class="text-5xl font-bold text-cyan-400 mb-12">
-            My Skills
-        </h1>
+        <!-- Heading -->
+        <div id="heading" class="mb-14 text-center opacity-0 translate-y-6">
 
-        <div class="grid md:grid-cols-3 gap-6">
+            <h1 class="text-5xl font-bold text-cyan-400">
+                My Skills
+            </h1>
 
-            @php
-                $skills = [
-                    'Laravel',
-                    'PHP',
-                    'TailwindCSS',
-                    'MySQL',
-                    'DynamoDB',
-                    'Python',
-                    'Git & GitHub',
-                    'Docker',
-                    'MikroTik'
-                ];
-            @endphp
+            <p class="mt-4 text-slate-400 text-lg">
+                Technologies and tools that I use for development.
+            </p>
 
-            @foreach($skills as $skill)
+        </div>
 
-                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl hover:border-cyan-400 hover:-translate-y-2 transition duration-300">
+        <!-- Skills Grid -->
+        <div id="skillsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                    <h3 class="text-xl font-semibold">
-                        {{ $skill }}
-                    </h3>
+            @forelse($skills as $skill)
+
+                <div class="skill-card bg-slate-900 border border-slate-800 rounded-2xl p-8 transition-all duration-500 hover:-translate-y-3 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-500/10 opacity-0 translate-y-10">
+
+                    <h2 class="text-3xl font-bold text-white mb-5">
+                        {{ $skill->name }}
+                    </h2>
+
+                    <span class="inline-block bg-cyan-500/10 text-cyan-400 text-sm px-4 py-2 rounded-xl border border-cyan-500/20">
+                        {{ $skill->level }}
+                    </span>
 
                 </div>
 
-            @endforeach
+            @empty
+
+                <div id="emptyState" class="col-span-3 text-center py-20 opacity-0 translate-y-6">
+
+                    <h2 class="text-2xl font-bold text-slate-400">
+                        No Skills Yet
+                    </h2>
+
+                </div>
+
+            @endforelse
 
         </div>
 
     </div>
 
 </section>
+
+<!-- JS ANIMATION -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* ======================
+       1. HEADING ANIMATION
+    ======================= */
+    const heading = document.getElementById("heading");
+
+    setTimeout(() => {
+        heading.classList.add("transition-all", "duration-700", "ease-out");
+        heading.classList.remove("opacity-0", "translate-y-6");
+    }, 200);
+
+
+    /* ======================
+       2. STAGGER CARDS
+    ======================= */
+    const cards = document.querySelectorAll(".skill-card");
+
+    cards.forEach((card, i) => {
+
+        setTimeout(() => {
+            card.classList.add("transition-all", "duration-700", "ease-out");
+            card.classList.remove("opacity-0", "translate-y-10");
+        }, 300 + i * 120);
+
+    });
+
+
+    /* ======================
+       3. EMPTY STATE
+    ======================= */
+    const empty = document.getElementById("emptyState");
+
+    if (empty) {
+        setTimeout(() => {
+            empty.classList.add("transition-all", "duration-700", "ease-out");
+            empty.classList.remove("opacity-0", "translate-y-6");
+        }, 400);
+    }
+
+});
+</script>
 
 @endsection

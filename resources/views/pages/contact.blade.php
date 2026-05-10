@@ -8,50 +8,75 @@
 
     <div class="max-w-4xl mx-auto px-6">
 
-        <h1 class="text-5xl font-bold text-cyan-400 mb-12">
+        <!-- Heading -->
+        <h1 id="heading" class="text-5xl font-bold text-cyan-400 mb-12 opacity-0 translate-y-6">
             Contact Me
         </h1>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+        <!-- Contact Card -->
+        <div id="contactCard" class="bg-slate-900 border border-slate-800 rounded-2xl p-8 space-y-6 opacity-0 translate-y-10 transition-all duration-700">
 
-            <div class="space-y-6">
+            <!-- EMAIL -->
+            <a href="mailto:dzaki@example.com"
+                class="block p-4 rounded-xl border border-slate-800 hover:border-cyan-400 hover:bg-slate-800/40 transition-all duration-300">
 
-                <div>
-                    <h3 class="text-slate-400">
-                        Email
-                    </h3>
+                <h3 class="text-slate-400">Email</h3>
+                <p class="text-lg font-medium">dzaki@example.com</p>
 
-                    <p class="text-lg">
-                        dzaki@example.com
-                    </p>
-                </div>
+            </a>
 
-                <div>
-                    <h3 class="text-slate-400">
-                        GitHub
-                    </h3>
+            <!-- GITHUB -->
+            <a href="https://github.com/daffadzaki20"
+                target="_blank"
+                class="block p-4 rounded-xl border border-slate-800 hover:border-cyan-400 hover:bg-slate-800/40 transition-all duration-300">
 
-                    <p class="text-lg">
-                        github.com/daffadzaki20
-                    </p>
-                </div>
+                <h3 class="text-slate-400">GitHub</h3>
+                <p class="text-lg font-medium">github.com/daffadzaki20</p>
 
-                <div>
-                    <h3 class="text-slate-400">
-                        YouTube
-                    </h3>
+            </a>
 
-                    <p class="text-lg">
-                        dzakii20
-                    </p>
-                </div>
+            <!-- YOUTUBE -->
+            <a href="https://youtube.com/@dzakii20"
+                target="_blank"
+                class="block p-4 rounded-xl border border-slate-800 hover:border-cyan-400 hover:bg-slate-800/40 transition-all duration-300">
 
-            </div>
+                <h3 class="text-slate-400">YouTube</h3>
+                <p class="text-lg font-medium">dzakii20</p>
+
+            </a>
 
         </div>
 
     </div>
 
 </section>
+
+<!-- JS ANIMATION -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* ======================
+       1. HEADING
+    ======================= */
+    const heading = document.getElementById("heading");
+
+    setTimeout(() => {
+        heading.classList.add("transition-all", "duration-700", "ease-out");
+        heading.classList.remove("opacity-0", "translate-y-6");
+    }, 200);
+
+
+    /* ======================
+       2. CONTACT CARD
+    ======================= */
+    const card = document.getElementById("contactCard");
+
+    setTimeout(() => {
+        card.classList.add("transition-all", "duration-700", "ease-out");
+        card.classList.remove("opacity-0", "translate-y-10");
+    }, 400);
+
+});
+</script>
 
 @endsection

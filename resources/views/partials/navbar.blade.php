@@ -36,11 +36,15 @@
                     class="hover:text-cyan-400 transition {{ request()->is('learning') ? 'text-cyan-400' : 'text-white' }}">
                     Learning
                 </a>
-
+                    <a href="/certificate"
+                        class="hover:text-cyan-400 transition {{ request()->is('certificate') ? 'text-cyan-400' : 'text-white' }}">
+                        Certificat
                 <a href="/contact"
                     class="hover:text-cyan-400 transition {{ request()->is('contact') ? 'text-cyan-400' : 'text-white' }}">
                     Contact
                 </a>
+
+                
 
             </div>
 
@@ -72,6 +76,10 @@
 
             <a href="/projects" class="block hover:text-cyan-400">
                 Projects
+            </a>
+
+            <a href="/certificate" class="block hover:text-cyan-400">
+                certificate
             </a>
 
             <a href="/learning" class="block hover:text-cyan-400">

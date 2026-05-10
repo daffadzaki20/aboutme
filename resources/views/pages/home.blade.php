@@ -4,138 +4,80 @@
 
 @section('content')
 
+<!-- ================= HERO ================= -->
 <section class="min-h-screen flex items-center relative overflow-hidden">
 
-    <!-- Background Glow -->
     <div class="absolute top-0 left-0 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl"></div>
-
     <div class="absolute bottom-0 right-0 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl"></div>
 
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
 
-        <!-- LEFT CONTENT -->
-        <div>
+        <!-- HERO LEFT -->
+        <div class="reveal space-y-6 opacity-0 translate-y-10">
 
-            <!-- Intro -->
-            <p class="text-cyan-400 font-semibold mb-3">
-                Hello, I'm
-            </p>
+            <p class="text-cyan-400 font-semibold tracking-widest">HELLO, I'M</p>
 
-            <!-- Name -->
             <h1 class="text-5xl md:text-7xl font-bold leading-tight">
                 Muhammad Daffa <br>
                 Dzaki Pratama
             </h1>
 
-            <!-- Description -->
-            <p class="mt-6 text-slate-400 text-lg leading-relaxed">
-                Informatics Engineering Student who passionate about
-                Web Development, Database Systems, and Intelligent Systems.
+            <p class="text-slate-400 text-lg">
+                Informatics Engineering student who is passionate about Web Development, 
+                mobile development, networking and intelligent systems
             </p>
 
-            <!-- Buttons -->
-            <div class="mt-8 flex gap-4">
-
-                <a href="/projects"
-                    class="bg-cyan-500 hover:bg-cyan-600 transition px-6 py-3 rounded-xl font-semibold">
-
+            <!-- CTA -->
+            <div class="flex gap-4">
+                <a href="/projects" class="bg-cyan-500 px-6 py-3 rounded-xl font-semibold hover:scale-105 transition">
                     View Projects
-
                 </a>
 
-                <a href="/contact"
-                    class="border border-slate-700 hover:border-cyan-400 px-6 py-3 rounded-xl transition">
-
+                <a href="/contact" class="border border-slate-700 px-6 py-3 rounded-xl hover:scale-105 transition">
                     Contact Me
-
                 </a>
-
             </div>
 
-            <!-- Social Media -->
-            <div class="mt-10 flex items-center gap-4">
+            <!-- SOCIAL MEDIA (FIXED 🔥) -->
+            <div class="flex items-center gap-4 pt-4">
 
                 <a href="https://github.com/daffadzaki20"
-                    class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">
-
+                    target="_blank"
+                    class="social w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">
                     GH
-
                 </a>
 
-                <a href="#"
-                    class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">
-
-                    TT
-
-                </a>
-
-                <a href="#"
-                    class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">
-
+                <a href="https://youtube.com/@dzakii20"
+                    target="_blank"
+                    class="social w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">
                     YT
-
                 </a>
 
-                <a href="#"
-                    class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">IG<i data-lucide="instagram"></i>
+                <a href="https://www.tiktok.com/@huayra_dz"
+                    target="_blank"
+                    class="social w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">
+                    TT
                 </a>
 
-            </div>
-
-            <!-- Stats -->
-            <div class="mt-12 grid grid-cols-3 gap-4">
-
-                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-center backdrop-blur">
-
-                    <h2 class="text-2xl font-bold text-cyan-400">
-                        3.81
-                    </h2>
-
-                    <p class="text-sm text-slate-400 mt-1">
-                        GPA
-                    </p>
-
-                </div>
-
-                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-center backdrop-blur">
-
-                    <h2 class="text-2xl font-bold text-cyan-400">
-                        10+
-                    </h2>
-
-                    <p class="text-sm text-slate-400 mt-1">
-                        Projects
-                    </p>
-
-                </div>
-
-                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-center backdrop-blur">
-
-                    <h2 class="text-2xl font-bold text-cyan-400">
-                        6th
-                    </h2>
-
-                    <p class="text-sm text-slate-400 mt-1">
-                        Semester
-                    </p>
-
-                </div>
+                <a href="https://instagram.com"
+                    target="_blank"
+                    class="social w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-cyan-400 hover:-translate-y-1 transition">
+                    IG
+                </a>
 
             </div>
 
         </div>
 
-        <!-- RIGHT CONTENT -->
-        <div class="flex justify-center">
+        <!-- HERO RIGHT -->
+        <div class="reveal opacity-0 scale-90 flex justify-center">
 
-            <div class="w-80 h-80 rounded-full bg-linear-to-br from-cyan-500 to-blue-700 p-1">
+            <div class="w-80 h-80 md:w-96 md:h-96 rounded-full bg-linear-to-br from-cyan-500 to-blue-700 p-1">
 
-                <div class="w-full h-full rounded-full bg-slate-900 overflow-hidden">
+                <div class="w-full h-full rounded-full overflow-hidden bg-white">
 
-                    <img
-                        src="https://ui-avatars.com/api/?name=Dzaki&background=06b6d4&color=fff&size=300"
-                        alt="Profile"
-                        class="w-full h-full object-cover">
+                    <img src="{{ asset('images/pp.jpeg') }}"
+                        class="w-full h-full object-cover object-center">
 
                 </div>
 
@@ -146,5 +88,98 @@
     </div>
 
 </section>
+
+<!-- ================= ABOUT ================= -->
+<section class="reveal py-20 max-w-6xl mx-auto px-6 opacity-0 translate-y-10">
+    <h2 class="text-3xl font-bold text-cyan-400 mb-6">About Me</h2>
+    <p class="text-slate-400 text-lg">
+        I am a 6th semester Informatics Engineering student passionate about building modern web applications.
+    </p>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="reveal py-10 max-w-6xl mx-auto px-6 opacity-0 translate-y-10">
+    <h2 class="text-3xl font-bold text-cyan-400 mb-6">Skills</h2>
+
+    <div class="flex flex-wrap gap-3">
+        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl">Laravel</span>
+        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl">PHP</span>
+        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl">Tailwind</span>
+        <span class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl">MySQL</span>
+    </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="reveal py-20 max-w-6xl mx-auto px-6 opacity-0 translate-y-10">
+
+    <h2 class="text-3xl font-bold text-cyan-400 mb-10">Featured Projects</h2>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl hover:border-cyan-400 transition">
+            Portfolio Website
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl hover:border-cyan-400 transition">
+            E-Commerce System
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section class="reveal py-20 max-w-6xl mx-auto px-6 opacity-0 translate-y-10">
+
+    <h2 class="text-3xl font-bold text-cyan-400 mb-6">Learning Journey</h2>
+
+    <ul class="space-y-3 text-slate-400">
+        <li>🚀 Laravel Development</li>
+        <li>🌐 Networking & MikroTik</li>
+        <li>💻 UI/UX Design</li>
+    </ul>
+
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="reveal py-20 text-center opacity-0 translate-y-10">
+
+    <h2 class="text-3xl font-bold text-white">Let’s Work Together</h2>
+
+    <a href="/contact"
+        class="mt-6 inline-block bg-cyan-500 px-6 py-3 rounded-xl hover:scale-105 transition">
+        Contact Me
+    </a>
+
+</section>
+
+<!-- ================= JS GLOBAL SMOOTH REVEAL ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const elements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("transition-all", "duration-1000", "ease-out");
+
+                entry.target.classList.remove("opacity-0", "translate-y-10", "scale-90");
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    elements.forEach(el => observer.observe(el));
+
+});
+</script>
 
 @endsection

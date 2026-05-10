@@ -5,88 +5,128 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use Illuminate\Http\Request;
 
-
-
 class ProjectController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    | PUBLIC PROJECTS
+    |--------------------------------------------------------------------------
+    */
 
-    public function index()
+    public function publicProjects()
     {
         $projects = Project::latest()->get();
 
         return view('pages.projects', compact('projects'));
     }
 
-        public function create()
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN PROJECTS
+    |--------------------------------------------------------------------------
+    */
+
+    public function index()
     {
-        return view('pages.create-project');
+        $projects = Project::latest()->get();
+
+        return view('admin.projects.index', compact('projects'));
     }
 
-public function store(Request $request)
+    /*
+    |--------------------------------------------------------------------------
+    | CREATE PROJECT
+    |--------------------------------------------------------------------------
+    */
+
+    public function create()
+    {
+        return view('admin.projects.create');
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | STORE PROJECT
+    |--------------------------------------------------------------------------
+    */
+
+    public function store(Request $request)
 {
     $request->validate([
-
         'title' => 'required|max:255',
         'description' => 'required',
         'technology' => 'required',
         'github_link' => 'nullable|url',
         'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-
     ]);
-        $imagePath = null;
+
+    $imagePath = null;
 
     if ($request->hasFile('image')) {
-
         $imagePath = $request->file('image')->store('projects', 'public');
-
     }
 
     Project::create([
-
         'title' => $request->title,
         'description' => $request->description,
         'technology' => $request->technology,
         'github_link' => $request->github_link,
         'image' => $imagePath,
-
     ]);
 
-    return redirect('/projects');
+    return redirect('/admin/projects');
 }
 
-public function edit(Project $project)
-{
-    return view('pages.edit-project', compact('project'));
-}
+    /*
+    |--------------------------------------------------------------------------
+    | EDIT PROJECT
+    |--------------------------------------------------------------------------
+    */
 
-public function update(Request $request, Project $project)
-{
-    $request->validate([
+    public function edit(Project $project)
+    {
+        return view('admin.projects.edit', compact('project'));
+    }
 
-        'title' => 'required|max:255',
-        'description' => 'required',
-        'technology' => 'required',
-        'github_link' => 'nullable|url',
+    /*
+    |--------------------------------------------------------------------------
+    | UPDATE PROJECT
+    |--------------------------------------------------------------------------
+    */
 
-    ]);
+    public function update(Request $request, Project $project)
+    {
+        $request->validate([
 
-    $project->update([
+            'title' => 'required|max:255',
+            'description' => 'required',
+            'technology' => 'required',
+            'github_link' => 'nullable|url',
 
-        'title' => $request->title,
-        'description' => $request->description,
-        'technology' => $request->technology,
-        'github_link' => $request->github_link,
+        ]);
 
-    ]);
+        $project->update([
 
-    return redirect('/projects');
-}
+            'title' => $request->title,
+            'description' => $request->description,
+            'technology' => $request->technology,
+            'github_link' => $request->github_link,
 
-public function destroy(Project $project)
-{
-    $project->delete();
+        ]);
 
-    return redirect('/projects');
-}
+        return redirect('/admin/projects');
+    }
 
+    /*
+    |--------------------------------------------------------------------------
+    | DELETE PROJECT
+    |--------------------------------------------------------------------------
+    */
+
+    public function destroy(Project $project)
+    {
+        $project->delete();
+
+        return redirect('/admin/projects');
+    }
 }
